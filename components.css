@@ -1,0 +1,258 @@
+/* PV Design System — components
+   Built only from tokens.css. Class names are the design system's own (pv-*); the live site uses older
+   per-page class names for the same components (mapped in DESIGN.md → Components).
+   The PV-logo festival symbols at the end are synced from the site by scripts/export_design_tokens.py. */
+
+/* ── Base ── */
+.pv { font-family: var(--font-sans); font-size: var(--text-base); line-height: var(--leading-relaxed);
+      color: var(--ink-2); background: var(--bg); }
+.pv :focus-visible { outline: 2px solid var(--sage-dark); outline-offset: 2px; border-radius: var(--radius-xs); }
+
+/* ── Buttons ── */
+.pv-btn {
+  display: inline-flex; align-items: center; gap: var(--space-2); white-space: nowrap; text-decoration: none;
+  font: var(--weight-bold) var(--text-sm) / 1 var(--font-sans);
+  padding: 11px 20px; border-radius: var(--radius-pill); border: 1px solid transparent; cursor: pointer;
+  transition: background var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast);
+}
+.pv-btn:hover { transform: var(--lift); }
+.pv-btn svg { width: 15px; height: 15px; flex: none; }
+/* Primary: the one main action (Say Hello). Filled with --btn so festivals can recolour it. */
+.pv-btn--primary { background: var(--btn); border-color: var(--btn); color: var(--bg); }
+/* Secondary: supporting actions (Résumé, LinkedIn). Outlined on white. */
+.pv-btn--secondary { background: var(--white); border-color: var(--line); color: var(--ink); }
+.pv-btn--secondary:hover { border-color: var(--ink); background: var(--bg-2); }
+.pv-btn--secondary svg { color: var(--sage-dark); }
+/* Icon-only: square hit area, used on phones when the label won't fit */
+.pv-btn--icon { width: 38px; height: 38px; padding: 0; justify-content: center; }
+
+/* ── Text link (inline actions such as "All recommendations on LinkedIn ↗") ── */
+.pv-link { font-weight: var(--weight-bold); font-size: var(--text-sm); color: var(--ink);
+  text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px;
+  transition: color var(--dur-fast), text-decoration-color var(--dur-fast); }
+.pv-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+/* ── Pills ── */
+/* Tag: a label for a topic or focus area. Not clickable — no border, no hover. */
+.pv-tag { display: inline-flex; align-items: center; font-size: var(--text-sm); line-height: var(--leading-snug);
+  color: var(--ink); background: var(--bg-2); border-radius: var(--radius-pill); padding: var(--space-2) 14px; }
+.pv-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+/* Process pill: names the motion of a step ("Frame, align, measure"), with a small icon */
+.pv-process { display: inline-flex; align-items: center; gap: 6px; padding: 5px var(--space-3);
+  border-radius: var(--radius-pill); background: var(--bg-2);
+  font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--sage-dark); }
+.pv-process svg { width: 14px; height: 14px; }
+
+/* ── Label (small section label: "Focus", "Journey", "My approach") ── */
+.pv-label { font-size: var(--text-sm); font-weight: var(--weight-bold); color: var(--sage-deep); margin: 0 0 var(--space-3); }
+
+/* ── Card ── */
+.pv-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-6); }
+.pv-card--tint { background: var(--bg-2); border-color: transparent; }
+
+/* ── Endorsement ── */
+.pv-endorse { margin: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+.pv-endorse blockquote { margin: 0; }
+.pv-endorse blockquote p { margin: 0; font-size: var(--text-base); line-height: var(--leading-relaxed); color: var(--ink-2); }
+.pv-endorse strong { font-weight: var(--weight-bold); color: var(--ink); }
+.pv-endorse--featured blockquote p { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.4; letter-spacing: -0.01em; color: var(--ink); }
+.pv-endorse figcaption { display: flex; align-items: center; gap: 14px; }
+.pv-initials { flex: none; width: 44px; height: 44px; border-radius: var(--radius-round);
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-2); color: var(--sage-dark); font-size: var(--text-sm); font-weight: var(--weight-bold); }
+.pv-card--tint .pv-initials { background: var(--white); }
+.pv-endorse__name { display: block; font-size: var(--text-md); font-weight: var(--weight-bold); color: var(--ink); }
+.pv-endorse__title { display: block; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); }
+.pv-endorse__ctx { display: block; font-size: var(--text-xs); color: var(--muted); }
+
+/* ── Timeline (Journey) ── */
+.pv-timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-4); }
+.pv-timeline li { position: relative; padding-left: 18px; display: flex; flex-direction: column; gap: 2px; }
+.pv-timeline li::before { content: ""; position: absolute; left: 0; top: 6px; width: 8px; height: 8px;
+  border-radius: var(--radius-round); background: var(--sage); }
+.pv-timeline li:not(:last-child)::after { content: ""; position: absolute; left: 3.5px; top: 18px; bottom: -14px;
+  width: 1px; background: var(--line); }
+.pv-timeline__period { font-size: var(--text-xs); color: var(--muted); }
+.pv-timeline__role { font-size: var(--text-md); font-weight: var(--weight-bold); line-height: var(--leading-snug); color: var(--ink); }
+.pv-timeline__org { font-size: var(--text-sm); color: var(--ink-2); }
+
+/* ── Metrics ── */
+.pv-stats { display: grid; grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.pv-stats > div { text-align: center; padding: var(--space-6) var(--space-4); position: relative; }
+.pv-stats > div:not(:last-child)::after { content: ""; position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+  height: 40%; width: 1px; background: var(--line); }
+.pv-stats__num { font-size: var(--text-2xl); line-height: 1; letter-spacing: -0.02em; color: var(--ink);
+  font-variant-numeric: tabular-nums; margin-bottom: 10px; }
+.pv-stats__lbl { font-size: var(--text-md); line-height: var(--leading-normal); color: var(--ink-2); }
+
+/* ── Credentials strip (homepage, under the hero) ── */
+.pv-creds { display: flex; flex-wrap: wrap; border-top: 1px solid var(--sage-light); padding-top: var(--space-6); row-gap: var(--space-6); }
+.pv-creds > div { padding: 0 var(--space-8); border-left: 1px solid var(--sage-light); }
+.pv-creds > div:first-child { padding-left: 0; border-left: 0; }
+.pv-creds__fig { margin: 0; font-size: var(--text-xl); font-weight: var(--weight-bold); line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); }
+.pv-creds__lbl { margin: var(--space-1) 0 0; max-width: 220px; font-size: var(--text-sm); line-height: 1.4; color: var(--ink-2); }
+
+/* ── Process diagram (steps on a foundation) ── */
+.pv-diagram { display: flex; flex-direction: column; gap: var(--space-6); }
+.pv-flow { display: grid; grid-template-columns: 1fr 44px 1fr; align-items: stretch; }
+.pv-step { position: relative; }
+.pv-step::after { content: ""; position: absolute; left: 50%; bottom: -25px; width: 2px; height: var(--space-6); background: var(--line); }
+.pv-step__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: 14px; }
+.pv-num { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px;
+  border-radius: var(--radius-round); background: var(--sage-deep); color: var(--white);
+  font-weight: var(--weight-bold); font-size: var(--text-sm); }
+.pv-arrow { display: flex; align-items: center; justify-content: center; color: var(--sage); }
+.pv-arrow svg { width: 26px; height: 26px; }
+.pv-foundation { display: grid; grid-template-columns: minmax(180px, 1fr) 2fr; gap: var(--space-8); align-items: start; }
+.pv-copy-title { margin: 0; font-size: 15.5px; font-weight: var(--weight-bold); line-height: var(--leading-snug); color: var(--ink); }
+.pv-copy { margin: 6px 0 0; font-size: 14.5px; line-height: var(--leading-relaxed); color: var(--ink-2); }
+@media (max-width: 779px) {
+  .pv-flow { grid-template-columns: 1fr; gap: var(--space-2); }
+  .pv-arrow svg { transform: rotate(90deg); }
+  .pv-step::after { display: none; }
+  .pv-foundation { grid-template-columns: 1fr; gap: var(--space-2); }
+}
+
+/* ── PV logo ── */
+.pv-mark { position: relative; width: 41px; height: 41px; border-radius: var(--radius-round); flex: none;
+  background: var(--sage); display: inline-flex; align-items: center; justify-content: center; }
+.pv-mark span { font-weight: var(--weight-medium); font-size: var(--text-sm); color: var(--white); line-height: 1; }
+.pv-mark::before, .pv-mark::after { pointer-events: none; }
+
+/* ── Nav ── */
+.pv-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); position: relative; }
+.pv-nav__brand { display: flex; align-items: center; gap: var(--space-3); text-decoration: none; }
+.pv-nav__name { display: inline-block; font-size: var(--text-md); font-weight: var(--weight-bold); line-height: 1.25; color: var(--ink); white-space: nowrap; }
+.pv-nav__name::after { content: var(--fest-greet, none); display: block; font-size: var(--text-2xs);
+  font-weight: var(--weight-semibold); line-height: 1.3; color: var(--sage-dark); }
+.pv-nav__links { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px;
+  background: var(--bg); border-radius: var(--radius-pill); box-shadow: var(--shadow-float); }
+.pv-nav__links a { display: inline-flex; align-items: center; height: 34px; padding: 0 var(--space-4);
+  border-radius: var(--radius-pill); font-size: var(--text-xs); font-weight: var(--weight-medium); color: var(--ink); text-decoration: none; }
+.pv-nav__links a:hover { background: var(--bg-2); }
+.pv-nav__links a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); }
+.pv-nav__actions { display: flex; align-items: center; gap: 10px; }
+.pv-burger { display: inline-flex; flex-direction: column; gap: 5px; padding: 6px; }
+.pv-burger span { display: block; width: 22px; height: 2px; background: var(--ink); border-radius: 2px; }
+
+/* ── Footer ── */
+.pv-footer { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: var(--space-2) var(--space-4);
+  background: var(--footer-bg); color: var(--footer-text); padding: 20px var(--space-6); font-size: var(--text-2xs); }
+.pv-footer__social { display: inline-flex; gap: var(--space-1); }
+.pv-footer__social a { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px;
+  border-radius: var(--radius-round); color: var(--footer-text); transition: background var(--dur-fast), color var(--dur-fast); }
+.pv-footer__social a:hover { background: color-mix(in srgb, var(--footer-text) 16%, transparent); color: var(--white); }
+.pv-footer__social svg { width: 16px; height: 16px; }
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .pv-btn, .pv-link, .pv-footer__social a { transition: none; }
+  .pv-btn:hover { transform: none; }
+}
+
+/* ── PV-logo festival symbols (synced from the site) ── */
+/* @sync:logo-symbols start */
+/* PV logo hat — Christmas only, drawn from tokens:
+   circle::before = red cone, circle::after = white brim, span::before = pom-pom */
+.pv-mark { position: relative; }
+.fest-christmas .pv-mark::before {
+  content: '';
+  position: absolute;
+  left: 30%; top: -34%;
+  width: 56%; height: 50%;
+  background: var(--xmas-red);
+  clip-path: polygon(0 100%, 100% 100%, 90% 0);
+  transform: rotate(15deg);
+  transform-origin: 0 100%;
+}
+.fest-christmas .pv-mark::after {
+  content: '';
+  position: absolute;
+  left: 24%; top: 6%;
+  width: 66%; height: 20%;
+  border-radius: 100px;
+  background: var(--xmas-white);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 25%, transparent);
+  transform: rotate(15deg);
+  transform-origin: 0 50%;
+}
+.fest-christmas .pv-mark span::before {
+  content: '';
+  position: absolute;
+  left: 80%; top: -30%;
+  width: 22%; height: 22%;
+  border-radius: 50%;
+  background: var(--xmas-white);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+/* crescent moon over the PV logo: a hollow circle whose offset shadow is the crescent */
+.fest-eid .pv-mark::before {
+  content: '';
+  position: absolute;
+  right: -16%; top: -18%;
+  width: 42%; height: 42%;
+  border-radius: 50%;
+  box-shadow: 4px 2px 0 0 var(--eid-gold);
+  transform: rotate(-20deg);
+}
+
+/* ── Festival symbols on the PV logo (Christmas hat and Eid crescent are above) ──
+   Shapes are CSS masks (shape only); colours come from the festival tokens. */
+.pv-mark::before,
+.pv-mark::after { pointer-events: none; }
+
+/* New Year: two gold sparkle stars */
+.fest-new-year .pv-mark::before {
+  content: ''; position: absolute; right: -22%; top: -22%; width: 46%; height: 46%;
+  background: var(--ny-gold); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.9 7 17 11.1 24 12 17 12.9 12.9 17 12 24 11.1 17 7 12.9 0 12 7 11.1 11.1 7 12 0Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.9 7 17 11.1 24 12 17 12.9 12.9 17 12 24 11.1 17 7 12.9 0 12 7 11.1 11.1 7 12 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.fest-new-year .pv-mark::after {
+  content: ''; position: absolute; right: 22%; top: -26%; width: 24%; height: 24%;
+  background: var(--ny-gold-2); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.9 7 17 11.1 24 12 17 12.9 12.9 17 12 24 11.1 17 7 12.9 0 12 7 11.1 11.1 7 12 0Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.9 7 17 11.1 24 12 17 12.9 12.9 17 12 24 11.1 17 7 12.9 0 12 7 11.1 11.1 7 12 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Pongal: corn cob (kernel stripes) with a green husk leaf */
+.fest-pongal .pv-mark::before {
+  content: ''; position: absolute; right: -16%; top: -40%; width: 32%; height: 76%;
+  background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--pongal-turmeric) 70%, var(--pongal-cane-2)) 0 1px, var(--pongal-turmeric) 1px 3.5px);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 24'%3E%3Cpath d='M5 0C8 0 9.5 4 9.5 10S7.5 24 5 24 .5 16 .5 10 2 0 5 0Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 24'%3E%3Cpath d='M5 0C8 0 9.5 4 9.5 10S7.5 24 5 24 .5 16 .5 10 2 0 5 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: rotate(28deg); z-index: 1;
+}
+.fest-pongal .pv-mark::after {
+  content: ''; position: absolute; right: -6%; top: -18%; width: 30%; height: 60%;
+  background: var(--pongal-cane); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 24'%3E%3Cpath d='M2 24C1 15 3 6 11 0 6 8 6 16 8 24Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 24'%3E%3Cpath d='M2 24C1 15 3 6 11 0 6 8 6 16 8 24Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: rotate(40deg); z-index: 2;
+}
+
+/* Holi: colour dots splashing off the logo */
+.fest-holi .pv-mark::before {
+  content: ''; position: absolute; right: -6%; top: -12%; width: 20%; height: 20%; border-radius: 50%;
+  background: var(--holi-pink);
+  box-shadow: -9px -5px 0 -1px var(--holi-yellow), 4px -9px 0 -2px var(--holi-green),
+              7px 6px 0 -2px var(--holi-blue), -3px -14px 0 -3px var(--holi-violet);
+}
+
+/* Fall: a maple leaf */
+.fest-fall .pv-mark::before {
+  content: ''; position: absolute; right: -24%; top: -24%; width: 50%; height: 50%;
+  background: var(--fall-maple); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l1.8 4.2 2.6-1.4-.7 4.6 3.6-2.3-.9 3.1 3.6.8-3 2.6 1.4 1.6-4.6.6.4 3.3-3.2-2.2V24h-2v-3.4l-3.2 2.2.4-3.3-4.6-.6 1.4-1.6-3-2.6 3.6-.8-.9-3.1 3.6 2.3-.7-4.6 2.6 1.4z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l1.8 4.2 2.6-1.4-.7 4.6 3.6-2.3-.9 3.1 3.6.8-3 2.6 1.4 1.6-4.6.6.4 3.3-3.2-2.2V24h-2v-3.4l-3.2 2.2.4-3.3-4.6-.6 1.4-1.6-3-2.6 3.6-.8-.9-3.1 3.6 2.3-.7-4.6 2.6 1.4z'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: rotate(18deg);
+}
+
+/* Diwali: a diya (maroon bowl) with a flickering flame */
+.fest-diwali .pv-mark::before {
+  content: ''; position: absolute; right: -16%; top: -10%; width: 42%; height: 18%;
+  background: var(--diwali-maroon); border-radius: 2px 2px 100px 100px;
+}
+.fest-diwali .pv-mark::after {
+  content: ''; position: absolute; right: -1%; top: -36%; width: 15%; height: 27%;
+  background: var(--diwali-gold); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Cpath d='M5 0C7 4 10 7 10 11A5 5 0 0 1 0 11C0 7 3 4 5 0Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Cpath d='M5 0C7 4 10 7 10 11A5 5 0 0 1 0 11C0 7 3 4 5 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 0 3px var(--diwali-gold));
+  transform-origin: 50% 100%; animation: diyaFlicker 1.6s ease-in-out infinite;
+}
+@keyframes diyaFlicker { 0%,100% { transform: scale(1) rotate(-2deg); } 50% { transform: scale(1.12, .94) rotate(3deg); } }
+.fest-still .pv-mark::after { animation: none; }
+@media (prefers-reduced-motion: reduce) { .pv-mark::after { animation: none; } }
+/* @sync:logo-symbols end */

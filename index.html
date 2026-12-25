@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PV Design System</title>
+<meta name="description" content="The design system behind padmav.com: tokens, components, patterns, festival themes and content rules.">
+<link rel="icon" href="assets/pv-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Documentation chrome only — the system itself is tokens.css + components.css.
+     Layout: sticky table of contents on the left, one long reference column on the right. */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; }
+  .doc { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--space-12);
+         max-width: var(--max); margin: 0 auto; padding: var(--space-8) var(--gutter) var(--space-20); }
+  .doc-toc { position: sticky; top: var(--space-6); align-self: start; display: flex; flex-direction: column; gap: 2px; }
+  .doc-toc a { font-size: var(--text-sm); color: var(--ink-2); text-decoration: none; padding: 6px 10px; border-radius: var(--radius-xs); }
+  .doc-toc a:hover { background: var(--bg-2); color: var(--ink); }
+  .doc-toc .toc-h { font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--sage-deep); padding: var(--space-4) 10px 4px; }
+  main { min-width: 0; }
+
+  .masthead { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); flex-wrap: wrap;
+              padding-bottom: var(--space-8); border-bottom: 1px solid var(--line); }
+  .masthead-id { display: flex; align-items: center; gap: var(--space-4); }
+  .masthead h1 { margin: 0; font-size: var(--text-xl); font-weight: var(--weight-medium); letter-spacing: -0.02em; color: var(--ink); }
+  .masthead p { margin: 2px 0 0; font-size: var(--text-sm); color: var(--muted); }
+  .themes { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .themes span { font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--sage-deep); margin-right: 4px; }
+  .themes button { font: var(--weight-semibold) var(--text-xs) / 1 var(--font-sans); color: var(--ink); cursor: pointer;
+                   padding: 8px 12px; border-radius: var(--radius-pill); border: 1px solid var(--line); background: var(--white); }
+  .themes button[aria-pressed="true"] { background: var(--sage-dark); border-color: var(--sage-dark); color: var(--white); }
+
+  section { padding-top: var(--space-16); scroll-margin-top: var(--space-6); }
+  h2 { font-size: var(--text-display); font-weight: var(--weight-regular); letter-spacing: -0.03em; line-height: 1.05;
+       color: var(--ink); margin: 0 0 var(--space-4); text-wrap: balance; }
+  h3 { font-size: var(--text-lg); font-weight: var(--weight-bold); color: var(--ink); margin: var(--space-12) 0 var(--space-3); }
+  .lede { max-width: 64ch; font-size: var(--text-base); color: var(--ink-2); margin: 0 0 var(--space-6); }
+  .note { max-width: 70ch; font-size: var(--text-sm); color: var(--muted); }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.86em; background: var(--bg-2);
+         padding: 2px 6px; border-radius: var(--radius-xs); color: var(--ink); }
+  .stage { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-8);
+           display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+  .stage--col { flex-direction: column; align-items: stretch; }
+  .grid { display: grid; gap: var(--space-4); }
+  .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: var(--weight-bold); color: var(--ink); background: var(--bg-2); }
+  td { color: var(--ink-2); }
+  .principles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+  .principles li { padding: var(--space-6); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+  .principles b { display: block; color: var(--ink); margin-bottom: 4px; }
+  .principles span { font-size: var(--text-sm); }
+
+  /* swatches */
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: var(--space-3); }
+  .sw { border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; background: var(--white); }
+  .sw-chip { height: 72px; }
+  .sw-meta { padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+  .sw-meta b { font-size: var(--text-xs); color: var(--ink); }
+  .sw-meta span { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .sw-meta em { font-style: normal; font-size: 12.5px; color: var(--ink-2); }
+
+  /* type specimen */
+  .type-row { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: var(--space-6); align-items: baseline;
+              padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
+  .type-row code { justify-self: start; }
+  .type-row div { color: var(--ink); line-height: 1.2; overflow-wrap: anywhere; }
+
+  /* spacing / radius */
+  .bar-row { display: grid; grid-template-columns: 130px 60px minmax(0, 1fr); gap: var(--space-4); align-items: center; padding: 6px 0; font-size: var(--text-sm); }
+  .bar { height: 14px; background: var(--sage); border-radius: 3px; }
+  .radius-demo { width: 96px; height: 72px; background: var(--bg-2); border: 1px solid var(--sage-light); }
+  .radius-item { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; font-size: var(--text-sm); }
+
+  /* festival logo grid */
+  .marks { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: var(--space-4); }
+  .mark-cell { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: var(--space-8) var(--space-3) var(--space-4);
+               background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); text-align: center; }
+  .mark-cell b { font-size: var(--text-xs); color: var(--ink); }
+  .mark-cell .mark-greet { font-size: 12.5px; color: var(--sage-dark); font-weight: var(--weight-semibold); }
+
+  .nav-demo { width: 100%; background: var(--bg); border-radius: var(--radius-md); padding: 14px var(--space-6); border: 1px dashed var(--line); }
+  .nav-phone { max-width: 390px; }
+
+  .site-footer-demo { border-radius: var(--radius-md); overflow: hidden; width: 100%; }
+  .doc-foot { margin-top: var(--space-20); padding-top: var(--space-6); border-top: 1px solid var(--line); font-size: var(--text-sm); color: var(--muted); }
+
+  @media (min-width: 1100px) { .swatches, .marks { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+  .grid-top { align-items: start; }
+  @media (max-width: 999px) {
+    .doc { grid-template-columns: 1fr; gap: var(--space-6); }
+    .doc-toc { position: static; flex-direction: row; flex-wrap: wrap; }
+    .doc-toc .toc-h { display: none; }
+  }
+  @media (max-width: 700px) {
+    .grid-2, .grid-3, .principles { grid-template-columns: 1fr; }
+    .type-row { grid-template-columns: 1fr; gap: 6px; }
+    .stage { padding: var(--space-6) var(--space-4); }
+    .pv-stats { grid-template-columns: 1fr; }
+    .pv-stats > div::after { display: none; }
+    .pv-nav__links { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+<script>
+  /* Festival preview: same greetings and classes as festivals.js on the site */
+  var FESTS = [
+    { id: '', name: 'Default' },
+    { id: 'christmas', name: 'Christmas', when: '15 – 30 Dec', effect: 'Snow + string of lights', greet: 'Merry Christmas', symbol: 'Santa hat' },
+    { id: 'new-year', name: 'New Year', when: '31 Dec – 2 Jan', effect: 'Gold sparkles', greet: 'Welcome, {year}', symbol: 'Two sparkle stars' },
+    { id: 'pongal', name: 'Pongal', when: '13 – 16 Jan', effect: 'Confetti burst', greet: 'Happy Pongal', symbol: 'Corn cob' },
+    { id: 'eid', name: 'Eid al-Fitr', when: 'Lunar · 1 day before to 2 after', effect: 'Sparkles', greet: 'Eid Mubarak', symbol: 'Crescent moon' },
+    { id: 'holi', name: 'Holi', when: 'Lunar · 1 day either side', effect: 'Colour confetti', greet: 'Happy Holi', symbol: 'Colour dots' },
+    { id: 'fall', name: 'Fall', when: '22 Sep – 30 Nov', effect: 'Drifting leaves', greet: 'Happy fall', symbol: 'Maple leaf' },
+    { id: 'diwali', name: 'Diwali', when: 'Lunar · 2 days either side (overrides Fall)', effect: 'Sparkles', greet: 'Happy Diwali', symbol: 'Diya with flame' }
+  ];
+  function greetText(f) {
+    var now = new Date(); var y = now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear();
+    return f.greet ? f.greet.replace('{year}', y) : '';
+  }
+</script>
+</head>
+<body class="pv">
+
+<div class="doc">
+  <nav class="doc-toc" aria-label="Contents">
+    <span class="toc-h">Start</span>
+    <a href="#overview">Overview</a>
+    <a href="#principles">Principles</a>
+    <span class="toc-h">Foundations</span>
+    <a href="#colour">Colour</a>
+    <a href="#festivals">Festival themes</a>
+    <a href="#type">Typography</a>
+    <a href="#space">Spacing</a>
+    <a href="#radius">Radius and elevation</a>
+    <a href="#motion">Motion</a>
+    <span class="toc-h">Build</span>
+    <a href="#components">Components</a>
+    <a href="#patterns">Patterns</a>
+    <a href="#content">Voice and content</a>
+    <span class="toc-h">Reference</span>
+    <a href="#adoption">Adoption</a>
+    <a href="#use">Using it</a>
+  </nav>
+
+  <main>
+    <header class="masthead">
+      <div class="masthead-id">
+        <span class="pv-mark"><span>PV</span></span>
+        <div>
+          <h1>PV Design System</h1>
+          <p>The system behind padmav.com · v1.0 · Dec 2026</p>
+        </div>
+      </div>
+      <div class="themes" role="group" aria-label="Preview a festival theme">
+        <span>Theme</span>
+        <!-- buttons injected from FESTS -->
+      </div>
+    </header>
+
+    <!-- ───────── Overview ───────── -->
+    <section id="overview">
+      <h2>Quiet, warm, precise.</h2>
+      <p class="lede">The personal site of a product design leader who works on AI in the enterprise. The system is built to feel calm and considered: a sage and cream palette, one typeface, generous space and very few colours doing a lot of work. Content leads; chrome stays out of the way.</p>
+      <p class="note">Everything on this page is live. It loads <code>tokens.css</code> and <code>components.css</code>, the same files you would use. Pick a festival theme above to see every component re-theme through tokens alone.</p>
+    </section>
+
+    <section id="principles">
+      <h2>Principles</h2>
+      <ul class="principles">
+        <li><b>Tokens, not values</b><span>Every colour comes from a token. Festival themes only remap tokens, so components never change when a theme does.</span></li>
+        <li><b>Form follows role</b><span>Pills are tags. Outlined buttons are secondary actions. Filled is reserved for the one main action. Cards only hold grouped content.</span></li>
+        <li><b>Content pages in the middle, actions on the right</b><span>The nav keeps pages (Writing, About) in a centred pill and actions (Résumé, Say Hello) on the right. The logo is the way home.</span></li>
+        <li><b>Readable first</b><span>Body text is near-black on cream. Labels are never smaller than 12.5px. Phones get larger copy (16–17px). Contrast is checked, including in print.</span></li>
+        <li><b>Motion is a guest</b><span>Short fades and a 1px hover lift. Festival effects sit behind content, can be paused and switch off under reduced motion.</span></li>
+        <li><b>Words are verbatim</b><span>Quotes are never reworded. Claims must be true and defensible. No serial comma.</span></li>
+      </ul>
+    </section>
+
+    <!-- ───────── Colour ───────── -->
+    <section id="colour">
+      <h2>Colour</h2>
+      <p class="lede">Sage greens for accents, near-black for text, cream and white for surfaces and a walnut footer. Green is for accents and labels, never for body text. Contrast ratios below are measured live against white.</p>
+      <h3>Core</h3>
+      <div class="swatches" data-swatches="sage sage-deep sage-dark sage-light sage-muted accent-3 footer-bg"></div>
+      <h3>Text and surfaces</h3>
+      <div class="swatches" data-swatches="ink ink-2 muted line bg bg-2 white"></div>
+      <h3>Roles</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Token</th><th>Use it for</th><th>Never</th></tr></thead>
+        <tbody>
+          <tr><td><code>--ink</code></td><td>Headings, names, strong text</td><td>Large background areas</td></tr>
+          <tr><td><code>--ink-2</code></td><td>Body copy</td><td>—</td></tr>
+          <tr><td><code>--muted</code></td><td>Secondary text: dates, context lines</td><td>Body paragraphs</td></tr>
+          <tr><td><code>--sage-deep</code> / <code>--sage-dark</code></td><td>Small labels, icons, greeting line (≥4.5:1 on cream)</td><td>Body copy</td></tr>
+          <tr><td><code>--sage</code> · <code>--accent</code></td><td>Logo, active nav pill, dots, arrows</td><td>Small text (too light)</td></tr>
+          <tr><td><code>--bg-2</code></td><td>Tag pills, tinted cards, hover fills</td><td>Text</td></tr>
+          <tr><td><code>--line</code></td><td>Borders and dividers</td><td>Text</td></tr>
+          <tr><td><code>--btn</code></td><td>Primary button fill (festivals recolour it)</td><td>Anything but the primary button</td></tr>
+          <tr><td><code>--error</code></td><td>Errors only</td><td>Decoration</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ───────── Festivals ───────── -->
+    <section id="festivals">
+      <h2>Festival themes</h2>
+      <p class="lede">The site quietly celebrates seven moments in the year. On the day, <code>festivals.js</code> adds <code>.fest-&lt;id&gt;</code> to <code>&lt;html&gt;</code>. That class remaps about ten core tokens, adds a symbol to the PV logo, a greeting under the name and a light canvas effect behind the content.</p>
+      <div class="marks" id="marks"></div>
+      <h3>Calendar</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Theme</th><th>When</th><th>Effect</th><th>Logo symbol</th><th>Greeting</th></tr></thead>
+        <tbody id="fest-rows"></tbody>
+      </table></div>
+      <h3>Rules</h3>
+      <ul class="note">
+        <li>Themes remap tokens only (<code>--sage*</code>, <code>--accent*</code>, <code>--bg-2</code>, <code>--line</code>, <code>--btn</code>, <code>--footer-bg</code>, <code>--fest-particles</code>). Festival colours live in <code>:root</code> as <code>--xmas-*</code>, <code>--ny-*</code> and so on.</li>
+        <li>Effects draw on a canvas behind all content, never across text. A pause button is always available and the choice is remembered (WCAG 2.2.2).</li>
+        <li>Reduced motion gets colours and symbols, with no animation.</li>
+        <li>Lunar dates (Eid, Holi, Diwali) come from a per-year table that needs topping up.</li>
+      </ul>
+    </section>
+
+    <!-- ───────── Type ───────── -->
+    <section id="type">
+      <h2>Typography</h2>
+      <p class="lede">One family, Raleway, carries everything. Hierarchy comes from size and weight, not from mixing faces. Labels are sentence case and untracked.</p>
+      <div id="type-scale"></div>
+      <h3>Weights</h3>
+      <div class="stage">
+        <span style="font-weight:400">Regular 400 · body</span>
+        <span style="font-weight:500">Medium 500 · display</span>
+        <span style="font-weight:600">Semibold 600 · greetings</span>
+        <span style="font-weight:700">Bold 700 · titles, labels, buttons</span>
+      </div>
+      <p class="note">Rules: no light weights on body copy (400 minimum). Running text stays near 65 characters wide. Copy is left-aligned on phones.</p>
+    </section>
+
+    <!-- ───────── Spacing ───────── -->
+    <section id="space">
+      <h2>Spacing</h2>
+      <p class="lede">A 4px base. Use <code>gap</code> on flex and grid parents rather than margins on children.</p>
+      <div id="space-scale"></div>
+    </section>
+
+    <!-- ───────── Radius ───────── -->
+    <section id="radius">
+      <h2>Radius and elevation</h2>
+      <div class="stage">
+        <div class="radius-item"><div class="radius-demo" style="border-radius:var(--radius-xs)"></div><code>--radius-xs</code> 4px</div>
+        <div class="radius-item"><div class="radius-demo" style="border-radius:var(--radius-md)"></div><code>--radius-md</code> 12px</div>
+        <div class="radius-item"><div class="radius-demo" style="border-radius:var(--radius-lg)"></div><code>--radius-lg</code> 16px</div>
+        <div class="radius-item"><div class="radius-demo" style="border-radius:var(--radius-pill)"></div><code>--radius-pill</code></div>
+        <div class="radius-item"><div class="radius-demo" style="border-radius:var(--radius-round);width:72px"></div><code>--radius-round</code></div>
+      </div>
+      <h3>Elevation</h3>
+      <p class="note">Shadows are rare and tinted with the palette, never pure black. Cards use a border instead of a shadow.</p>
+      <div class="stage">
+        <div class="pv-card" style="box-shadow:var(--shadow-card);min-width:180px"><code>--shadow-card</code></div>
+        <div class="pv-card" style="box-shadow:var(--shadow-float);border-color:transparent;min-width:180px"><code>--shadow-float</code> · nav pill</div>
+      </div>
+    </section>
+
+    <!-- ───────── Motion ───────── -->
+    <section id="motion">
+      <h2>Motion</h2>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td><code>--dur-fast</code></td><td>0.2s</td><td>Hover colour and the 1px lift (<code>--lift</code>)</td></tr>
+          <tr><td><code>--dur-base</code></td><td>0.25s</td><td>Fades: nav logo and actions on scroll</td></tr>
+          <tr><td><code>--dur-page</code></td><td>0.24s</td><td>Page enter: fade and 10px rise</td></tr>
+          <tr><td><code>--ease-out</code></td><td>cubic-bezier(0.2, 0.7, 0.2, 1)</td><td>Everything that settles</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Content is never hidden waiting for an animation: reveals only hide under <code>@media (scripting: enabled)</code>. Everything respects <code>prefers-reduced-motion</code>.</p>
+    </section>
+
+    <!-- ───────── Components ───────── -->
+    <section id="components">
+      <h2>Components</h2>
+
+      <h3>Buttons</h3>
+      <div class="stage">
+        <a class="pv-btn pv-btn--primary" href="#components"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg>Say Hello</a>
+        <a class="pv-btn pv-btn--secondary" href="#components">Résumé</a>
+        <a class="pv-btn pv-btn--secondary" href="#components"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.44-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM3.56 20.45h3.56V9H3.56z"/></svg>LinkedIn ↗</a>
+        <a class="pv-btn pv-btn--primary pv-btn--icon" href="#components" aria-label="Say Hello"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg></a>
+        <a class="pv-link" href="#components">All recommendations on LinkedIn ↗</a>
+      </div>
+      <p class="note"><b>Primary</b> (filled, <code>--btn</code>) for the one main action per view. <b>Secondary</b> (outlined) for supporting actions and external profiles. <b>Icon-only</b> on phones when a label won't fit, always with an <code>aria-label</code>. <b>Text link</b> for inline navigation. External links open in a new tab and end in ↗.</p>
+
+      <h3>Navigation</h3>
+      <div class="stage stage--col">
+        <div class="nav-demo">
+          <div class="pv-nav">
+            <a class="pv-nav__brand" href="#components" aria-label="Padmavathi Verroju, home"><span class="pv-mark"><span>PV</span></span><span class="pv-nav__name">Padmavathi Verroju</span></a>
+            <div class="pv-nav__links"><a href="#components">Writing</a><a href="#components" aria-current="page">About</a></div>
+            <div class="pv-nav__actions"><a class="pv-btn pv-btn--secondary" href="#components">Résumé</a><a class="pv-btn pv-btn--primary" href="#components">Say Hello</a></div>
+          </div>
+        </div>
+        <div class="nav-demo nav-phone">
+          <div class="pv-nav">
+            <span class="pv-mark"><span>PV</span></span>
+            <div class="pv-nav__actions"><a class="pv-btn pv-btn--secondary" href="#components">Résumé</a><span class="pv-burger" aria-hidden="true"><span></span><span></span><span></span></span></div>
+          </div>
+        </div>
+      </div>
+      <p class="note">Desktop: name beside the logo from 1100px, links pill pinned to the centre, actions on the right. During a festival the greeting appears under the name (try a theme above). Phones: pages and Say Hello move into the menu; Résumé stays visible.</p>
+
+      <h3>Tags and process pills</h3>
+      <div class="stage stage--col">
+        <div><p class="pv-label">Focus</p>
+          <ul class="pv-tags"><li class="pv-tag">Agentic experience design</li><li class="pv-tag">AI governance</li><li class="pv-tag">Continuous discovery</li></ul></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="pv-process"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg>Frame, align, measure</span>
+          <span class="pv-process"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>Test, learn, improve</span>
+        </div>
+      </div>
+      <p class="note">Tags label topics and are not clickable, so they have no border or hover. A tag group sits under a <code>.pv-label</code> with no box around it.</p>
+
+      <h3>Endorsement</h3>
+      <div class="grid">
+        <figure class="pv-card pv-card--tint pv-endorse pv-endorse--featured">
+          <blockquote><p>&ldquo;I highly recommend her for any UI/UX work. … During project execution, <strong>unlike typical designers, she collaborates with developers, QA, Project manager etc</strong> to ensure product is of high quality.&rdquo;</p></blockquote>
+          <figcaption><span class="pv-initials" aria-hidden="true">VP</span><span><span class="pv-endorse__name">Endorser name</span><span class="pv-endorse__title">Their current headline</span><span class="pv-endorse__ctx">Worked on the same team · 2013</span></span></figcaption>
+        </figure>
+        <div class="grid grid-2">
+          <figure class="pv-card pv-endorse">
+            <blockquote><p>&ldquo;She has <strong>strong knowledge of various UX methodologies</strong> and comes up with feasible solutions.&rdquo;</p></blockquote>
+            <figcaption><span class="pv-initials" aria-hidden="true">PN</span><span><span class="pv-endorse__name">Endorser name</span><span class="pv-endorse__title">Director, User Experience</span><span class="pv-endorse__ctx">Worked together · 2013</span></span></figcaption>
+          </figure>
+          <figure class="pv-card pv-endorse">
+            <blockquote><p>&ldquo;She is a <strong>quick learner</strong> and always enjoyed to work with new domain, technology and design tools.&rdquo;</p></blockquote>
+            <figcaption><span class="pv-initials" aria-hidden="true">KD</span><span><span class="pv-endorse__name">Endorser name</span><span class="pv-endorse__title">UX Leader &amp; Strategist</span><span class="pv-endorse__ctx">Her functional manager · 2013</span></span></figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="note">Quotes are verbatim; cuts are marked with "…" and one phrase is bold. Initials, never photos of other people. The first card is featured on the tinted surface.</p>
+
+      <h3>Timeline and connect</h3>
+      <div class="grid grid-2 grid-top">
+        <div class="pv-card">
+          <p class="pv-label">Journey</p>
+          <ol class="pv-timeline">
+            <li><span class="pv-timeline__period">2016 — Present</span><span class="pv-timeline__role">Vice President, Design &amp; Customer Experience</span><span class="pv-timeline__org">Global bank</span></li>
+            <li><span class="pv-timeline__period">2014 — 2016</span><span class="pv-timeline__role">Senior UX Designer</span><span class="pv-timeline__org">HR tech</span></li>
+            <li><span class="pv-timeline__period">2002 — 2014</span><span class="pv-timeline__role">Designer → Senior Interaction Designer</span><span class="pv-timeline__org">Enterprise consultancies</span></li>
+          </ol>
+        </div>
+        <div class="pv-card">
+          <p class="pv-label">Connect</p>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <a class="pv-btn pv-btn--secondary" href="#components">LinkedIn ↗</a>
+            <a class="pv-btn pv-btn--secondary" href="#components">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <h3>Metrics and credentials</h3>
+      <div class="stage stage--col">
+        <div class="pv-stats">
+          <div><div class="pv-stats__num">80%</div><div class="pv-stats__lbl">Accessibility compliance, up from 45%</div></div>
+          <div><div class="pv-stats__num">45%</div><div class="pv-stats__lbl">Platform adoption in 3 months</div></div>
+          <div><div class="pv-stats__num">90%</div><div class="pv-stats__lbl">CSAT on banker experience</div></div>
+        </div>
+        <div class="pv-creds">
+          <div><p class="pv-creds__fig">20+</p><p class="pv-creds__lbl">Years in enterprise UX</p></div>
+          <div><p class="pv-creds__fig">AI Champion</p><p class="pv-creds__lbl">Core team member, accelerating AI adoption</p></div>
+          <div><p class="pv-creds__fig">AI-ready teams</p><p class="pv-creds__lbl">Grew a multi-disciplinary UX team</p></div>
+        </div>
+      </div>
+      <p class="note">Numbers must match the résumé word for word. Dividers are short centred rules, not full-height borders.</p>
+
+      <h3>Process diagram</h3>
+      <div class="stage stage--col">
+        <div class="pv-diagram">
+          <div class="pv-flow">
+            <div class="pv-card pv-step">
+              <div class="pv-step__head"><span class="pv-num" aria-hidden="true">1</span><span class="pv-process"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg>Frame, align, measure</span></div>
+              <p class="pv-copy-title">Define the outcome before the design</p>
+              <p class="pv-copy">Frame the problem with partners: the outcome, who it's for and how success is measured.</p>
+            </div>
+            <div class="pv-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg></div>
+            <div class="pv-card pv-step">
+              <div class="pv-step__head"><span class="pv-num" aria-hidden="true">2</span><span class="pv-process"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>Test, learn, improve</span></div>
+              <p class="pv-copy-title">Iterate with evidence, not assumptions</p>
+              <p class="pv-copy">Validate early with working prototypes, then watch real use after launch.</p>
+            </div>
+          </div>
+          <div class="pv-card pv-card--tint pv-foundation">
+            <div><p class="pv-label" style="margin:0 0 4px;color:var(--sage-dark)">The foundation under both</p><p class="pv-copy-title">Build teams that ship fast</p></div>
+            <p class="pv-copy" style="margin:0">Speed comes from clarity and collaboration.</p>
+          </div>
+        </div>
+      </div>
+      <p class="note">Use when the content really is a sequence. Numbers mean order; the loop pill means repetition; the foundation bar is what the steps rest on.</p>
+
+      <h3>PV logo</h3>
+      <div class="stage">
+        <span class="pv-mark"><span>PV</span></span>
+        <p class="note" style="margin:0">A 41px sage circle with "PV" in medium white. It is always a link home with <code>aria-label="Padmavathi Verroju, home"</code>. Festival symbols attach to its top-right corner (see Festival themes).</p>
+      </div>
+
+      <h3>Footer</h3>
+      <div class="site-footer-demo">
+        <div class="pv-footer">
+          <span>&copy; <span class="js-year">2026</span> Padmavathi Verroju</span>
+          <span class="pv-footer__social">
+            <a href="#components" aria-label="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.44-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM3.56 20.45h3.56V9H3.56z"/></svg></a>
+            <a href="#components" aria-label="GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg></a>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── Patterns ───────── -->
+    <section id="patterns">
+      <h2>Patterns</h2>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Pattern</th><th>How it works</th></tr></thead>
+        <tbody>
+          <tr><td>Page header</td><td>Small label left ("About"), display headline centre, a quiet note right ("Since 2002"). Stacks on phones.</td></tr>
+          <tr><td>Bio with side column</td><td>Text column plus a 300px side column of cards (Journey, Connect). Tags sit under the text without a box. On phones the cards follow the text, before the metrics.</td></tr>
+          <tr><td>Section head</td><td>Label left, headline, optional text link on the right ("All recommendations on LinkedIn ↗").</td></tr>
+          <tr><td>Hero</td><td>Name and a role label, a two-line headline that states the positioning, one rotating supporting line, a portrait with three metric badges.</td></tr>
+          <tr><td>Festival theming</td><td>Token remap, logo symbol, nav greeting and a pausable background effect, all from one class.</td></tr>
+          <tr><td>Mobile readability</td><td>On phones (≤600px) body copy is 16–17px, labels at least 12.5px, footer 14px. These rules load last so they win.</td></tr>
+          <tr><td>Résumé (print)</td><td>Same palette and type. Two layouts from one source: designed (cards, photo) and ATS (one plain column, standard headings, native list bullets so text extracts in order).</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ───────── Content ───────── -->
+    <section id="content">
+      <h2>Voice and content</h2>
+      <div class="grid grid-2">
+        <div class="pv-card"><p class="pv-label">Do</p>
+          <ul class="note" style="margin:0;padding-left:18px">
+            <li>Lead with outcomes and the reader's question, not the process.</li>
+            <li>Write "A, B and C": no serial comma.</li>
+            <li>Sentence case for labels and buttons.</li>
+            <li>Quote people word for word; mark cuts with "…".</li>
+            <li>Name things the way people recognise them: "Résumé", "Say Hello".</li>
+          </ul></div>
+        <div class="pv-card"><p class="pv-label">Don't</p>
+          <ul class="note" style="margin:0;padding-left:18px">
+            <li>Name client work or confidential projects.</li>
+            <li>State current titles you don't hold or claims you can't defend.</li>
+            <li>Use other people's photos without consent.</li>
+            <li>Show team sizes that change with restructures.</li>
+            <li>Uppercase or letter-space labels.</li>
+          </ul></div>
+      </div>
+    </section>
+
+    <!-- ───────── Adoption ───────── -->
+    <section id="adoption">
+      <h2>Adoption</h2>
+      <p class="lede">v1.0 normalises the scale. Colours and festival themes are already shared with the site; the type, spacing and radius scales are the target the site is moving onto.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Area</th><th>Site today</th><th>System</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Colour</td><td>65 tokens</td><td>Same tokens, synced</td><td>In sync</td></tr>
+          <tr><td>Festival themes</td><td>7 themes</td><td>Same blocks, synced</td><td>In sync</td></tr>
+          <tr><td>Type sizes</td><td>18 one-off sizes</td><td>9-step scale</td><td>To adopt</td></tr>
+          <tr><td>Spacing</td><td>Values set per rule</td><td>4px scale, 9 steps</td><td>To adopt</td></tr>
+          <tr><td>Radius</td><td>100px, 50%, 16, 12, 4 and one-offs</td><td>5 tokens</td><td>To adopt</td></tr>
+          <tr><td>Font tokens</td><td><code>--f-display</code>, <code>--f-sans</code>, <code>--f-mono</code> all Raleway</td><td>One <code>--font-sans</code></td><td>To adopt</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ───────── Use ───────── -->
+    <section id="use">
+      <h2>Using it</h2>
+      <p class="lede">Link the two stylesheets and Raleway, then build with tokens and <code>pv-*</code> classes.</p>
+      <div class="tbl-wrap"><pre class="stage" style="display:block;overflow-x:auto;font-size:13px;margin:0"><code style="background:none;padding:0">&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&amp;display=swap"&gt;
+&lt;link rel="stylesheet" href="tokens.css"&gt;
+&lt;link rel="stylesheet" href="components.css"&gt;
+
+&lt;a class="pv-btn pv-btn--primary" href="/contact"&gt;Say Hello&lt;/a&gt;
+
+&lt;!-- festival theme on the whole page, or on any container --&gt;
+&lt;html class="fest-diwali"&gt;</code></pre></div>
+      <p class="note">Tokens are also in <code>tokens.json</code> for design tools. Colours, festival palettes and logo symbols are generated from the live site, so the two cannot drift.</p>
+    </section>
+
+    <footer class="doc-foot">PV Design System · Code under MIT · The PV mark and name are not licensed for reuse.</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  document.querySelectorAll('.js-year').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  /* theme switcher */
+  var bar = document.querySelector('.themes');
+  FESTS.forEach(function (f) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = f.name; b.setAttribute('aria-pressed', f.id === '' ? 'true' : 'false');
+    b.addEventListener('click', function () {
+      FESTS.forEach(function (g) { if (g.id) root.classList.remove('fest-' + g.id); });
+      if (f.id) root.classList.add('fest-' + f.id);
+      var t = greetText(f);
+      if (t) root.style.setProperty('--fest-greet', JSON.stringify(t)); else root.style.removeProperty('--fest-greet');
+      bar.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      paintSwatches();
+    });
+    bar.appendChild(b);
+  });
+
+  /* festival logo grid + calendar (each cell scoped with its own .fest-<id>) */
+  var marks = document.getElementById('marks'), rows = document.getElementById('fest-rows');
+  FESTS.forEach(function (f) {
+    if (!f.id) return;
+    var cell = document.createElement('div');
+    cell.className = 'mark-cell fest-' + f.id;
+    cell.innerHTML = '<span class="pv-mark"><span>PV</span></span><b>' + f.name + '</b><span class="mark-greet">' + greetText(f) + '</span>';
+    marks.appendChild(cell);
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + f.name + '</td><td>' + f.when + '</td><td>' + f.effect + '</td><td>' + f.symbol + '</td><td>' + greetText(f) + '</td>';
+    rows.appendChild(tr);
+  });
+
+  /* colour swatches with live hex + contrast against white */
+  function rgb(str) { var m = str.match(/[\d.]+/g); return m ? m.slice(0, 3).map(Number) : [0, 0, 0]; }
+  function lum(c) { c = c.map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+                    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+  function hex(c) { return '#' + c.map(function (v) { return ('0' + Math.round(v).toString(16)).slice(-2); }).join(''); }
+  function paintSwatches() {
+    var white = [253, 254, 251]; /* --white */
+    document.querySelectorAll('[data-swatches]').forEach(function (box) {
+      box.innerHTML = '';
+      box.dataset.swatches.split(' ').forEach(function (name) {
+        var el = document.createElement('div'); el.className = 'sw';
+        el.innerHTML = '<div class="sw-chip" style="background:var(--' + name + ')"></div><div class="sw-meta"><b>--' + name + '</b><span></span><em></em></div>';
+        box.appendChild(el);
+        var c = rgb(getComputedStyle(el.firstChild).backgroundColor);
+        var a = lum(c), b = lum(white), ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+        el.querySelector('span').textContent = hex(c);
+        el.querySelector('em').textContent = ratio.toFixed(1) + ':1 on white' + (ratio >= 4.5 ? ' · text OK' : ratio >= 3 ? ' · large text' : ' · decorative');
+      });
+    });
+  }
+  paintSwatches();
+
+  /* type scale */
+  var TYPE = [['--text-display', 'Page headlines'], ['--text-2xl', 'Metric numbers'], ['--text-xl', 'Credential figures'],
+              ['--text-lg', 'Sub-heads, roles'], ['--text-base', 'Body text'], ['--text-md', 'Card titles, nav name'],
+              ['--text-sm', 'Labels, buttons'], ['--text-xs', 'Captions, meta, pills'], ['--text-2xs', 'Smallest allowed']];
+  var ts = document.getElementById('type-scale');
+  TYPE.forEach(function (t) {
+    var v = getComputedStyle(root).getPropertyValue(t[0]).trim();
+    var row = document.createElement('div'); row.className = 'type-row';
+    row.innerHTML = '<code>' + t[0] + '</code><div style="font-size:var(' + t[0] + ')">' + t[1] + ' <span class="note">· ' + v + '</span></div>';
+    ts.appendChild(row);
+  });
+
+  /* spacing scale */
+  var sp = document.getElementById('space-scale');
+  [1, 2, 3, 4, 6, 8, 12, 16, 20].forEach(function (n) {
+    var name = '--space-' + n, v = getComputedStyle(root).getPropertyValue(name).trim();
+    var row = document.createElement('div'); row.className = 'bar-row';
+    row.innerHTML = '<code>' + name + '</code><span>' + v + '</span><div class="bar" style="width:var(' + name + ')"></div>';
+    sp.appendChild(row);
+  });
+})();
+</script>
+</body>
+</html>
